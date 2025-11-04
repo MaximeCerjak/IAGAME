@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: #00ff88;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    line-height: 1.5;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#terminal {
+    width: 100%;
+    height: 100vh;
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#output {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.line {
+    margin: 2px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.line.error {
+    color: #ff0055;
+}
+
+.line.system {
+    color: #00ff88;
+}
+
+.line.warning {
+    color: #ffaa00;
+}
+
+.line.glitch {
+    animation: glitch 0.3s infinite;
+}
+
+#input-line {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#prompt {
+    margin-right: 8px;
+    color: #00ff88;
+}
+
+#command-input {
+    background: transparent;
+    border: none;
+    color: #00ff88;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    outline: none;
+    flex: 1;
+    caret-color: transparent;
+}
+
+#cursor {
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+        filter: hue-rotate(90deg);
+    }
+    40% {
+        transform: translate(2px, -2px);
+        filter: hue-rotate(180deg);
+    }
+    60% {
+        transform: translate(-2px, -2px);
+        filter: hue-rotate(270deg);
+    }
+    80% {
+        transform: translate(2px, 2px);
+        filter: hue-rotate(360deg);
+    }
+    100% {
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+}
+
+.fade-out {
+    animation: fadeOut 2s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Effet de scan horizontal */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 255, 136, 0.02) 50%,
+        transparent 100%
+    );
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* Scrollbar personnalisée */
+#terminal::-webkit-scrollbar {
+    width: 8px;
+}
+
+#terminal::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+#terminal::-webkit-scrollbar-thumb {
+    background: #00ff88;
+    border-radius: 4px;
+}
+
+#terminal::-webkit-scrollbar-thumb:hover {
+    background: #00cc66;
+}
+
+/* Effets spéciaux pour la révélation */
+.revelation {
+    font-size: 24px;
+    text-align: center;
+    margin: 20px 0;
+    color: #00ff88;
+}
+
+.emoji {
+    font-size: 48px;
+    text-align: center;
+    margin: 40px 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* État désactivé de l'input */
+#command-input:disabled {
+    color: #00ff8844;
+}
